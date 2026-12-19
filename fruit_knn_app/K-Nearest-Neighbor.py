@@ -78,22 +78,20 @@ from sklearn.metrics import accuracy_score,confusion_matrix,classification_repor
 #
 # ---
 
+
 from pathlib import Path
 
-dataset_candidates = [
-    Path("fruit_classification_100_records.csv"),
-    Path("fruit_classification_100_records (4).csv"),
-]
-dataset_path = next((path for path in dataset_candidates if path.exists()), None)
+BASE_DIR = Path(__file__).resolve().parent
 
-if dataset_path is None:
+dataset_path = BASE_DIR / "fruit_classification_100_records.csv"
+
+if not dataset_path.exists():
     raise FileNotFoundError(
-        "Dataset not found. Place 'fruit_classification_100_records.csv' "
-        "in the same folder as this Python file."
+        f"Dataset not found: {dataset_path}"
     )
 
 df = pd.read_csv(dataset_path)
-print(f"Dataset loaded successfully: {dataset_path}")
+
 
 # ## Task 3 – Display the Dataset
 #
